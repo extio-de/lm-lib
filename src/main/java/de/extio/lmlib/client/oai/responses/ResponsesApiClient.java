@@ -753,7 +753,7 @@ public class ResponsesApiClient implements Client {
 		int prefillTps = 0;
 		int outTps = 0;
 		if (streaming && firstToken != null) {
-			prefillTps = CompletionStatistics.tokensPerSecond((long) inTokens + cachedInTokens, Duration.between(start, firstToken));
+			prefillTps = CompletionStatistics.tokensPerSecond(inTokens, Duration.between(start, firstToken));
 			outTps = CompletionStatistics.tokensPerSecond(totalOutTokens, Duration.between(firstToken, end));
 		}
 		return new CompletionStatistics(

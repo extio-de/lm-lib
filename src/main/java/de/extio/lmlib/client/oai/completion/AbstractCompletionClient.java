@@ -279,13 +279,12 @@ public abstract class AbstractCompletionClient implements Client, DisposableBean
 		if (cost.compareTo(BigDecimal.ZERO) <= 0) {
 			cost = this.calculateTokenCost(modelProfile, inTokens, cachedInTokens, outTokens, reasoningOutTokens);
 		}
-		final var totalInTokens = (long) inTokens + cachedInTokens;
 		final var totalOutTokens = (long) outTokens + reasoningOutTokens;
 		final var requestTps = de.extio.lmlib.client.CompletionStatistics.tokensPerSecond(totalOutTokens, duration);
 		int prefillTps = 0;
 		int outTps = 0;
 		if (streaming && firstToken != null) {
-			prefillTps = de.extio.lmlib.client.CompletionStatistics.tokensPerSecond(totalInTokens, Duration.between(start, firstToken));
+			prefillTps = de.extio.lmlib.client.CompletionStatistics.tokensPerSecond(inTokens, Duration.between(start, firstToken));
 			outTps = de.extio.lmlib.client.CompletionStatistics.tokensPerSecond(totalOutTokens, Duration.between(firstToken, end));
 		}
 		else if (!streaming && timings != null) {

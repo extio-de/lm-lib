@@ -13,7 +13,8 @@ import java.time.Duration;
  * @param outTokens the output tokens without reasoning tokens
  * @param reasoningOutTokens the reasoning or thinking output tokens
  * @param prefillTps input tokens per second between request start and first streamed token,
- *        taken from the response when the provider reports it, zero when unknown
+ *        excluding input tokens read from a prompt cache, taken from the response when the
+ *        provider reports it, zero when unknown
  * @param outTps output and reasoning tokens per second between first streamed token and end of
  *        response, taken from the response when the provider reports it, zero when unknown
  * @param requestTps output and reasoning tokens per second over the whole request duration

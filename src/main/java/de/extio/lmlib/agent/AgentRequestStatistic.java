@@ -92,9 +92,9 @@ public final class AgentRequestStatistic {
 	}
 	
 	/**
-	 * Returns the averaged input tokens per second spent on prefill. The phase durations are
-	 * reconstructed from the reported throughputs, so faster and slower requests are weighted by
-	 * their tokens instead of their count.
+	 * Returns the averaged input tokens per second spent on prefill, excluding input tokens read
+	 * from a prompt cache. The phase durations are reconstructed from the reported throughputs, so
+	 * faster and slower requests are weighted by their tokens instead of their count.
 	 */
 	public int getPrefillTps() {
 		return CompletionStatistics.tokensPerSecond(this.prefillTpsTokens.get(), Duration.ofMillis(this.prefillTpsMillis.get()));
@@ -140,7 +140,7 @@ public final class AgentRequestStatistic {
 	 * Collects a throughput sample. A missing throughput is not measured and therefore not weighted.
 	 */
 	private void addThroughput(final CompletionStatistics statistics) {
-		addSample(this.prefillTpsTokens, this.prefillTpsMillis, statistics.prefillTps(), statistics.inTokens() + statistics.cachedInTokens());
+		addSample(this.prefillTpsTokens, this.prefillTpsMillis, statistics.prefillTps(), statistics.inTokens());
 		final var outTokens = statistics.outTokens() + statistics.reasoningOutTokens();
 		addSample(this.outTpsTokens, this.outTpsMillis, statistics.outTps(), outTokens);
 		addSample(this.requestTpsTokens, this.requestTpsMillis, statistics.requestTps(), outTokens);
